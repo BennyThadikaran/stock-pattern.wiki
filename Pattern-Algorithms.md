@@ -115,4 +115,12 @@ Implementation: [utils.py:findHNS](https://github.com/BennyThadikaran/stock-patt
    2. Draw a trendline across the highs of `A` and `C` and lows of `B` and `D`. If the lines have crossed eachother at the last close, the pattern has played out. Skip to next symbol.
 6. Finally if not validated, assign point `C` to **A** and continue from `step 3`.
 
+## Double Top (Bearish Pattern)
+
+### Rules
+
+### Algorithm
+
+## Volatility Contraction Pattern (Bullish Pattern)
+
 ## Work in progress (More entries to follow soon)
