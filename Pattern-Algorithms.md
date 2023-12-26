@@ -89,9 +89,24 @@ Implementation: [Utils.py:isPennant](https://github.com/BennyThadikaran/stock-pa
 
 Returns the first pattern that matches:
 
-- `a > c > e and b < d < f and e > f` (Symetrical Triangles)
-- `abs(a - c) <= avgBarLength and abs(c - e) <= avgBarLength and b < d < f < e` (Ascending Triangle)
-- `abs(b - d) <= avgBarLength and a > c > e > f and f > d` (Descending Triangles)
+- **Symetrical Triangle**: `A`, `C` and `E` are lower highs and `B` and `D` are higher lows. `F` has not breached `E` or `D`.
+
+```
+a > c > e and b < d < f and e > f
+```
+
+- **Ascending Triangle**: `A`, `C` and `E` form a relatively straight line. `B`, `D` and `F` are forming higher lows. `F` has not breached `E` or `D`
+
+```
+`abs(a - c) <= avgBarLength and abs(c - e) <= avgBarLength and b < d < f < e`
+```
+
+- **Descending Triangles**: `B`, `D` are in a relatively straight line. `A`, `C` and `E` are forming lower lows. `F` has not breached `E` or `D`
+
+```
+`abs(b - d) <= avgBarLength and a > c > e > f and f > d`
+```
+
 - `AvgBarLength` is the average candle range (High - Low) between A to D.
 
 Ascending and Descending Triangles can appear **pointing upward or downward**. In some rare cases, triangles may appear in **a broadening formation**. These are valid patterns and rules are purposefully set to allow these variations.
@@ -102,25 +117,94 @@ Implementation: [utils.py:findHNS](https://github.com/BennyThadikaran/stock-patt
 
 1. Create a list of High and Low pivot points from the price data and assign it to **P**.
 2. **F** is the last Close value in the price data
-3. From the pivots **P**:
-   1. Set the highest point in `P` to **A**.
-   2. Set the lowest point after `A` to **B**
-   3. Set the lowest point after `B` to **D**
-   4. Set the highest point between `B` and `D` to **C**.
-   5. Set the highest point between `D` and `F` to **E**.
-   6. Get the average candle range between `A` and `D`
-4. Check if the points validate against the pennant rules.
-5. If validated, check for additional conditions:
-   1. Any candle Close after `C`, has breached the point `C` or any candle Close after `D`, has breached the point `D`. If yes, assign point `C` to **A** and continue from ``step 3``.
+3. Set the highest point in `P` to **A**.
+4. From the pivots **P**:
+   1. Set the lowest point after `A` to **B**
+   2. Set the lowest point after `B` to **D**
+   3. Set the highest point between `B` and `D` to **C**.
+   4. Set the highest point between `D` and `F` to **E**.
+   5. Get the average candle range between `A` and `D`
+5. Check if the points validate against the pennant rules.
+6. If validated, check for additional conditions:
+   1. Any candle Close after `C`, has breached the point `C` or any candle Close after `D`, has breached the point `D`. If yes, assign point `C` to **A** and continue from `step 4`.
    2. Draw a trendline across the highs of `A` and `C` and lows of `B` and `D`. If the lines have crossed eachother at the last close, the pattern has played out. Skip to next symbol.
-6. Finally if not validated, assign point `C` to **A** and continue from `step 3`.
+7. Finally if not validated, assign point `C` to **A** and continue from `step 4.
 
 ## Double Top (Bearish Pattern)
 
 ### Rules
 
+Implementation: [utils.py:isDoubleTop](https://github.com/BennyThadikaran/stock-pattern/blob/main/src/utils.py#L76)
+
+```
+Double Top
+          A     C
+         /\    /\
+        /  \  /  \
+       /    \/    D
+      /      B
+     /
+```
+
+`abs(a - c) <= avgBarLength and cVol < aVol and b < min(a, c) and b < d < c`
+
+- `A` and `C` form a relatively straight line.
+- `B` is less than `A` and `C` and D (Last Close price) has not breached `C` or `B`.
+- Volume on `C` is lower than on `A`.
+- `AvgBarLength` is calculated as the average candle range between `A` and `C`.
+
 ### Algorithm
+
+Implementation: [utils.py:findDoubleTop](https://github.com/BennyThadikaran/stock-pattern/blob/main/src/utils.py#L535)
+
+1. Create a list of High and Low pivot points from the price data and assign it to **P**.
+2. **D** is the last Close value in the price data
+3. Set the highest point in `P` to **A**. Set the volume on `A` to **aVol**
+4. From the pivots **P**:
+   1. Set the highest point after `A` to **C**. Set the volume on `C` to **cVol**.
+   2. Check if `C` was breached on a closing basis after its formation. If yes, assign price and volume of `C` to `A` and continue from `step 4`.
+   3. Set the minimum point between `A` and `C` to **B**.
+   4. Calculate the average candle range between `A` and `C`
+5. Check if the above points, validate against Double Top rules. If no, follow `step 6` else perform additional checks.
+    - Check if `C` and `D` was breached by any candle close after its formation. If yes, follow `step 6`.
+6. Assign price and volume of `C` to `A` and continue from `step 4`.
 
 ## Volatility Contraction Pattern (Bullish Pattern)
 
-## Work in progress (More entries to follow soon)
+### Rules
+
+Implementation: [utils.py:bullishVCP](https://github.com/BennyThadikaran/stock-pattern/blob/main/src/utils.py#L124)
+
+```
+Volatilty Contraction pattern
+
+       A        C
+         \      /\    E
+          \    /  \  /
+           \  /    \/
+            \/      D
+             B
+```
+
+`abs(a - c) <= avgBarLength and b < min(a, c, d, e) and d < min(a, c, e) and e < c`
+
+- `B` is the lowest.
+- `D` is the second lowest.
+- `A` and `C` for a relatively straight line.
+- `E` is the last Close price, and has not breached `C` or `D`
+
+### Algorithm
+
+Implementation: [utils.py:findBullishVCP](https://github.com/BennyThadikaran/stock-pattern/blob/main/src/utils.py#L224)
+
+1. Create a list of High and Low pivot points from the price data and assign it to **P**.
+2. **E** is the last Close in the price data
+3. Set the highest point in `P` to **A**.
+4. From the pivots **P**:
+   1. Set the lowest point from `A` to **B**.
+   2. Set the lowest point after `B` to **D**.
+   3. Set the highest point between `B` and `D` to **C**.
+   4. Get the average candle range between `A` and `C`
+5. Check if above points, validate against bullish VCP rules. If No, follow `step 6`, else perform additional checks:
+   - Check if `C` and `D` was breached by any candle close after its formation. If yes, follow `step 6`.
+6. If not validated, assign the value of `C` to `A` and continue from `step 4`.
