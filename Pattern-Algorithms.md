@@ -1,3 +1,11 @@
+## Contents
+- [Identifying Pivots](#identifying-pivots)
+- [Are two points forming a straight line](#are-two-points-forming-a-straight-line)
+- [Head & Shoulders](#head--shoulders-bearish-pattern)
+- [Pennants](#pennants---symetrical--ascending--descending-triangles-wedge)
+- [Double Top](#double-top-bearish-pattern)
+- [Volatility Contraction Pattern](#volatility-contraction-pattern-bullish-pattern)
+
 ## Identifying Pivots
 
 Implementation: [utils.py:getMaxMin](https://github.com/BennyThadikaran/stock-pattern/blob/main/src/utils.py#L142)
@@ -15,6 +23,7 @@ The `getMaxMin(df, barsLeft=6, barsRight=6)` function returns a Pandas `Series` 
 
 You can tweak the result by changing the `barsLeft` and `barsRight` argument. Reducing the values will result in more pivots (major and minor) being returned.
 
+---
 ## Are Two points forming a straight line
 
 Two points are considered on a straight line if their absolute difference falls within the average candle range (High - Low).
@@ -23,6 +32,7 @@ For ex: A and B are in a straight line in `abs(a - b) <= averageCandleRange`.
 
 This is followed throughout the script, whenever straight lines are desired. Lines drawn across these points will often appear with some degree of slope.
 
+---
 ## Head & Shoulders (Bearish Pattern)
 
 ### Rules
@@ -70,6 +80,7 @@ Implementation: [utils.py:findHNS](https://github.com/BennyThadikaran/stock-patt
    1. Draw a trendline (Neckline) below `B` and `D`.
    2. If the last closing price has not breached below the neckline, we have a confirmed pattern.
 
+---
 ## Pennants - Symetrical / Ascending / Descending Triangles, Wedge
 
 ### Rules
@@ -130,6 +141,7 @@ Implementation: [utils.py:findHNS](https://github.com/BennyThadikaran/stock-patt
    2. Draw a trendline across the highs of `A` and `C` and lows of `B` and `D`. If the lines have crossed eachother at the last close, the pattern has played out. Skip to next symbol.
 7. Finally if not validated, assign point `C` to **A** and continue from `step 4.
 
+---
 ## Double Top (Bearish Pattern)
 
 ### Rules
@@ -169,6 +181,7 @@ Implementation: [utils.py:findDoubleTop](https://github.com/BennyThadikaran/stoc
     - Check if `C` and `D` was breached by any candle close after its formation. If yes, follow `step 6`.
 6. Assign price and volume of `C` to `A` and continue from `step 4`.
 
+---
 ## Volatility Contraction Pattern (Bullish Pattern)
 
 ### Rules
