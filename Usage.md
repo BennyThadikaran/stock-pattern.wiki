@@ -82,6 +82,12 @@ py init.py --plot vcpu.json
 py init.py --plot vcpu.json --idx 15
 ```
 
+## SAVE_STATE config option
+
+SAVE_STATE config option can be set in user.json. (See Configuration section below). It default to False. 
+
+Below behavior only applies, when set to `True`.
+
 When scanning using a watchlist file, all patterns are tracked in json files stored in `src/state` folder. 
 
 File format is `<watchlist_name>_<pattern_name>.json`. For e.g. `nifty_500_vcpu.json`.
@@ -100,9 +106,10 @@ py init.py --plot state/nifty_500_vcpu.json
 
 Both absolute and relative file path are supported. Tilde or `~` for home directory symbol is also supported.
 
-| Parameter         | Description                                                                                  |
-|-------------------|----------------------------------------------------------------------------------------------|
-| DATA_PATH         | Required. Folder path for OHLC csv data.                                                     |
-| SYM_LIST          | Optional. File path containing list of symbols, one per line. Override with `-f` or `--file` |
-| SAVE_FOLDER       | Optional. Folder path to save charts as images. Override with `--save`                       |
-| POST_SCAN_PLOT    | Default False. If True, plots the results on the chart after a scan.                         |
+| Parameter         | Description                                                                                     |
+|-------------------|-------------------------------------------------------------------------------------------------|
+| DATA_PATH         | Required. Folder path for OHLC csv data.                                                        |
+| SYM_LIST          | Optional. File path containing list of symbols, one per line. Override with `-f` or `--file`    |
+| SAVE_FOLDER       | Optional. Folder path to save charts as images. Override with `--save`                          |
+| POST_SCAN_PLOT    | Default False. If True, plots the results on the chart after a scan.                            |
+| SAVE_STATE        | Default False. If True, previously detected patterns will not be displayed in subsequent scans. |
