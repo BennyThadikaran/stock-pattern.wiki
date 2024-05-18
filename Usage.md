@@ -100,16 +100,52 @@ File format is `<watchlist_name>_<pattern_name>.json`. For e.g. `nifty_500_vcpu.
 py init.py --plot state/nifty_500_vcpu.json
 ```
 
+## Scanning other Timeframes
+
+By default, only the daily timeframe is scanned. You can specify the timeframe to scan with `--tf` option.
+
+Assume you have daily stock data.
+
+`py init.py --tf weekly`
+
+`py init.py --tf monthly`
+
+If intraday data is configured, you can also scan intraday timeframes.
+
+`py init.py --tf 15`
+
+`py init.py --tf 2h`
+
+## Multiple config files
+
+While `user.json` is the default config file. You can define additional config files. For ex. a config file for intraday data or different markets.
+
+Use the `-c` or `--config` passing the path to JSON file.
+
+`py init.py -c intra_config.json`
+
 ## Configuration
 
 `user.json` is used for configuration and is auto-generated on first run. 
 
 Both absolute and relative file path are supported. Tilde or `~` for home directory symbol is also supported.
 
-| Parameter         | Description                                                                                     |
-|-------------------|-------------------------------------------------------------------------------------------------|
-| DATA_PATH         | Required. Folder path for OHLC csv data.                                                        |
-| SYM_LIST          | Optional. File path containing list of symbols, one per line. Override with `-f` or `--file`    |
-| SAVE_FOLDER       | Optional. Folder path to save charts as images. Override with `--save`                          |
-| POST_SCAN_PLOT    | Default False. If True, plots the results on the chart after a scan.                            |
-| SAVE_STATE        | Default False. If True, previously detected patterns will not be displayed in subsequent scans. |
+| Parameter         | Description                                                                                        |
+|-------------------|----------------------------------------------------------------------------------------------------|
+| DATA_PATH         | Required. Folder path for OHLC csv data.                                                           |
+| SYM_LIST          | Optional. File path containing list of symbols, one per line. Override with `-f` or `--file`       |
+| SAVE_FOLDER       | Optional. Folder path to save charts as images. Override with `--save`                             |
+| POST_SCAN_PLOT    | Default False. If True, plots the results on the chart after a scan.                               |
+| SAVE_STATE        | Default False. If True, previously detected patterns will not be displayed in subsequent scans.    |
+| LOADER            | Optional. EODFileLoader (for daily) or IEODFileLoader for intraday data or any user-defined class  |
+| DEFAULT_TF        | Optional. Timeframe of OHLC file data stored in DATA_PATH. See below for details                   |
+
+- `LOADER` can be either `EODFileLoader` for daily and higher timeframes or `IEODFileLoader` for intraday timeframes.
+- `EODFileLoader` uses daily as default timeframe.
+- `IEODFileLoader` uses 1min as the default timeframe. 
+- If your data is stored in different timeframe, set the `DEFAULT_TF` accordingly.
+- If `--tf` is not used, the value of `DEFAULT_TF` or default timeframe of the Loader is used.
+
+For `IEODFileLoader`, valid values for `DEFAULT_TF` are `1`, `5`, `10`, `15`, `25`, `30`, `60`, `75`, `125`, `2h`, `4h`.
+
+For `EODFileLoader`, valid values for `DEFAULT_TF` are `daily`, `weekly` and `monthly`.
