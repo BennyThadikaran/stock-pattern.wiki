@@ -1,28 +1,33 @@
 This tool allows you to scan for patterns that played out in the past and display on chart how the pattern played out along with its historical context.
 
-By default, 
-- It picks an end date, 120 periods prior to the latest available date.
-- The scan period is 30 periods from this end date.
-- It loops through each candle and scans for any pattern formation during the scan period.
-- If a pattern is detected, it plots the chart starting 120 days prior to pattern and ending 120 days after the pattern.
-- This given you the historical context of the pattern and its success or failure. 
+- You must specify an end date and a pattern to scan.
+- The default scan period is 30 periods prior to this end date.
+- It loops through each candle and scans for pattern formation during the scan period.
+- If a pattern is detected, it plots the chart, starting 120 days prior to pattern and ending 120 days after the pattern.
+- This gives you the historical context of the pattern and its success or failure. 
 
 It allows you to compare, evaluate and study patterns more effectively.
 
 ![m&m backtest result](https://res.cloudinary.com/doyu4uovr/image/upload/s--l0UpdNQa--/c_scale,f_auto,w_800/v1716039331/stock-pattern/m_m_vcpu_backtest_wpk8i4.png)
 
 ## Basic Usage:
-Ensure you have user.json with `DATA_PATH` and `SYM_LIST` set.
+Ensure you have user.json setup. 
+
+Use `-p` or `--pattern` to specify the pattern name. 
+
+Use `-d` or `--date` to specify the end date. Date must be in ISO format `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`.
+
+**Both options are required to run the scan.**
 
 ```python
-py backtest.py -p vcpu
+py backtest.py -p vcpu -d 2024-05-07
 ```
 
 ## Custom Watchlist
 Provide a custom watchlist of symbols as a CSV or TXT file. Default watchlist should be specified in `user.json`
 
 ```python 
-py backtest.py -p hnsd --file symlist.csv
+py backtest.py -p hnsd -d 2024-05-07 -f symlist.csv
 ```
 
 ## Set Scan parameters
@@ -30,12 +35,12 @@ If `--date` is not provided, end date is set 120 periods prior to the latest ava
 
 By default, scan period is 30 candles prior to end date. You can override it with `--period`
 
-`py backtest.py -p trng --date 2023-12-01 --period 120`
+`py backtest.py -p trng -d 2023-12-01 --period 120`
 
 ---
 You can also specify the timeframe using `--tf` option.
 
-`py backtest.py -p trng --date 2023-12-01 --tf weekly`
+`py backtest.py -p trng --d 2023-12-01 --tf weekly`
 
 If configured for intraday data, you can pass an intraday timeframe as well.
 
