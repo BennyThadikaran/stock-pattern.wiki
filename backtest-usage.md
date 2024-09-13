@@ -52,11 +52,12 @@ For IEODFileLoader, valid values for DEFAULT_TF are 1, 5, 10, 15, 25, 30, 60, 75
 For EODFileLoader, valid values for DEFAULT_TF are daily, weekly and monthly.
 
 ## Help
-Use -h to see help
+Use `-h` to see help
+
+`py backtest.py -h`
 
 ```bash
-usage: backtest.py [-h] [-f FILE] [--tf TF] [-p str] [--plot PLOT] [--idx IDX] [-d DATE]
-                   [--period PERIOD]
+usage: backtest.py [-h] [-f FILE] [--tf TF] [-p str] [--plot PLOT] [--idx IDX] [-d DATE] [--period PERIOD]
 
 Run backdated pattern scan
 
@@ -68,7 +69,6 @@ options:
                         Pattern to test. One of vcpu, vcpd, dbot, dtop, hnsu, hnsd, trng
   --plot PLOT           Plot results from json file
   --idx IDX             Index to plot
-  -d DATE, --date DATE  Ending date of scan.
+  -d DATE, --date DATE  Ending date of scan. ISO FORMAT date YYYY-MM-DDTHH:MM
   --period PERIOD       Scan Period, prior to ending date. Default 30
-
 ```
