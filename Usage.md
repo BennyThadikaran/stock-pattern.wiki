@@ -148,4 +148,4 @@ Both absolute and relative file path are supported. Tilde or `~` for home direct
 
 For `IEODFileLoader`, valid values for `DEFAULT_TF` are `1`, `5`, `10`, `15`, `25`, `30`, `60`, `75`, `125`, `2h`, `4h`.
 
-For `EODFileLoader`, valid values for `DEFAULT_TF` are `daily`, `weekly` and `monthly`.
+For `EODFileLoader`, valid values for `DEFAULT_TF` are `daily`, `weekly`, `monthly` and `quarterly`.
