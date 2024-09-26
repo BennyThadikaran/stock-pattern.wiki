@@ -8,6 +8,7 @@ Assuming you followed the install instructions and setup `user.json`
 
 `py init.py --tf monthly` - Scan on monthly timeframe
 
+`py init.py --tf quarterly` - Scan on quarterly timeframe
 ### For intraday 
 
 `py init.py --tf 60` - Scan hourly
