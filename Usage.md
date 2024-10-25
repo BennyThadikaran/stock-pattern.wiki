@@ -136,7 +136,7 @@ Use the `-c` or `--config` passing the path to JSON file.
 
 `user.json` is used for configuration and is auto-generated on first run. 
 
-Both absolute and relative file path are supported. Tilde or `~` for home directory symbol is also supported.
+All file or folder paths must be absolute (full paths). `~` (tilde) for home directory symbol is supported.
 
 | Parameter         | Description                                                                                        |
 |-------------------|----------------------------------------------------------------------------------------------------|
