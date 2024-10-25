@@ -32,3 +32,5 @@ Assuming you followed the install instructions and setup `user.json`
 ### Plot results from a previous scan
 
 `py init.py --plot vcpu-daily.json`
+
+For more detailed info see [Usage wiki](https://github.com/BennyThadikaran/stock-pattern/wiki/Usage)
