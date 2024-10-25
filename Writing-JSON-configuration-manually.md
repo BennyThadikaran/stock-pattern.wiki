@@ -93,8 +93,47 @@ To use a config file other than user.json, use the `-c` or `--config` followed b
 py init.py -c intraday-config.json
 ```
 
+## Configuring Optional Chart colors and themes
+
+All chart configuration is nested within the `CHART` key. See example JSON config below.
+
+```json
+{
+  "DATA_PATH": "/home/benny/Documents/python/eod2/src/eod2_data/daily",
+  "LOADER": "EODFileLoader",
+  "DEFAULT_TF": "daily",
+  "SYM_LIST": "/home/benny/Documents/python/stock-pattern/src/data.csv",
+  "CHART": {
+    "TYPE": "candle",
+    "STYLE": "mike",
+    "LINE_COLOR": "gold",
+    "LABEL_COLOR": "white",
+    "BIAS_LINE_COLOR": "lime",
+    "NAV_TITLE_COLOR": "snow"
+  }
+}
+```
+
+**Image below points out the various chart options and how they apply on chart.**
+
+![](https://res.cloudinary.com/doyu4uovr/image/upload/s--CZZFrnge--/f_auto/v1729842006/stock-pattern/figure-stock-pattern_rib5pp.png)
+
+### Chart Option Fields
+
+For a list of available colors supported in matplotlib: https://matplotlib.org/stable/gallery/color/named_colors.html#css-colors
+
+- **TYPE**: One of `candle`, `ohlc` or `line`. Default `candle`
+- **STYLE**: One of `binance` `binancedark` `blueskies` `brasil` `charles` `checkers` `classic` `default` `ibd` `kenan` `mike` `nightclouds` `sas` `starsandstripes` `tradingview` `yahoo`.  Default `tradingview`.
+- **LINE_COLOR**: Default `midnightblue`.
+- **LABEL_COLOR**: Text label color. Default `midnightblue`.
+- **NAV_TITLE_COLOR**: Title color in top left corner. (Used to display chart count). Default `black`.
+- **NAV_STATUS_COLOR**: Title color in top right corner. (Used to notify `At last chart` or `At first chart`). Default `crimson`.
+- **BIAS_LINE_COLOR**: Line color indicating direction of pattern breakout. Default `green`.
+- **LINE_WIDTH**: Applies to all lines on chart. Default `0.8`.
+- **ALPHA**: Line color transparency. Default `0.7`.
+
 ## TROUBLESHOOTING
 
 OHLC data must be a CSV file and contain `Open, High, Low, Close, and Volume` columns to work correctly.
 
-Windows users - Add an extra backslash `\` in your file paths to avoid JSON parsing errors. `~\\path\\to\\folder`
+Windows users - Use forward slash `/` in your file paths to avoid JSON parsing errors. `~/path/to/folder`
