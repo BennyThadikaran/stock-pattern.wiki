@@ -1,10 +1,28 @@
-This tool allows you to scan for patterns that played out in the past and display on chart how the pattern played out along with its historical context.
+This tool allows you to scan historical patterns and display them on chart with their historical context and forward performance after being detected.
 
-- You must specify an end date and a pattern to scan.
-- The default scan period is 30 periods prior to this end date.
-- It loops through each candle and scans for pattern formation during the scan period.
-- If a pattern is detected, it plots the chart, starting 120 days prior to pattern and ending 120 days after the pattern.
-- This gives you the historical context of the pattern and its success or failure. 
+At minimum, you must specify 
+- A date to calculate all other periods.
+- A pattern name to scan.
+
+## Basic algorithm
+
+**Look back (160 candles)** <---> **Scan period (30 candles)** <---> **Look ahead (120 candles)** <-- **User provided date**
+
+- Scan period of 30 candles
+- Scan end date is 120 candles from the user provided date.
+- Scan starts 30 candles from the scan end date.
+
+**For each candle in the scan period,**
+- We take the last 160 candles (including the current candle).
+- Scan for any patterns ending on the current candle.
+- Patterns are tracked, so if the same pattern is detected in subsequent candles it is discarded (to avoid duplication).
+
+> This is equivalent to running the below code for every date in the scan period
+>
+> `py init.py -p vcpu -d 2024-08-15`
+
+- If a pattern is detected, it plots the chart, starting 160 candles prior to the pattern and ending 120 days after the pattern.
+- This gives you the historical context of the pattern and also shows how the pattern performed. 
 
 It allows you to compare, evaluate and study patterns more effectively.
 
@@ -15,7 +33,10 @@ Ensure you have user.json setup.
 
 Use `-p` or `--pattern` to specify the pattern name. 
 
-Use `-d` or `--date` to specify the end date. Date must be in ISO format `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`.
+Use `-d` or `--date` to specify the date. Date must be in ISO format `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`.
+
+- If you provide date as `2024-10-23` it is interpreted as `2024-10-23T00:00`. 
+- To include the data for `23rd Oct` specify the time `2024-10-23T11:59` or provide a day forward date like `2024-10-24`
 
 **Both options are required to run the scan.**
 
@@ -24,18 +45,24 @@ py backtest.py -p vcpu -d 2024-05-07
 ```
 
 ## Custom Watchlist
-Provide a custom watchlist of symbols as a CSV or TXT file. Default watchlist should be specified in `user.json`
 
-```python 
-py backtest.py -p hnsd -d 2024-05-07 -f symlist.csv
-```
+By default, it reads the `SYM_LIST` from `user.json` to get the watchlist. 
+
+To provide a custom watchlist of symbols as a CSV or TXT file. use the `--file` or `-f` with a filepath.
+
+`py backtest.py -p hnsd -d 2024-05-07 -f symlist.csv`
+
+## Provide a list of symbols to scan
+
+You can use the `--sym` with a list of symbols (space separated)
+
+`py backtest.py -p vcpu -d 2024-10-21 --sym tcs infy marksans`
 
 ## Set Scan parameters
-If `--date` is not provided, end date is set 120 periods prior to the latest available date.
 
-By default, scan period is 30 candles prior to end date. You can override it with `--period`
+By default, scan period is 30 candles. You can override it with `--period`
 
-`py backtest.py -p trng -d 2023-12-01 --period 120`
+`py backtest.py -p trng -d 2023-12-01 --period 60`
 
 ---
 You can also specify the timeframe using `--tf` option.
@@ -47,9 +74,9 @@ If configured for intraday data, you can pass an intraday timeframe as well.
 `py backtest.py -p hnsd -d 2024-05-11 --tf 60`
 
 ---
-For IEODFileLoader, valid values for DEFAULT_TF are 1, 5, 10, 15, 25, 30, 60, 75, 125, 2h, 4h.
+For **IEODFileLoader**, valid values for `DEFAULT_TF` are `1`, `5`, `10`, `15`, `25`, `30`, `60`, `75`, `125`, `2h`, `4h`.
 
-For EODFileLoader, valid values for DEFAULT_TF are daily, weekly and monthly.
+For **EODFileLoader**, valid values for `DEFAULT_TF` are `daily`, `weekly`, `monthly`, `quarterly`.
 
 ## Help
 Use `-h` to see help
@@ -57,18 +84,22 @@ Use `-h` to see help
 `py backtest.py -h`
 
 ```bash
-usage: backtest.py [-h] [-f FILE] [--tf TF] [-p str] [--plot PLOT] [--idx IDX] [-d DATE] [--period PERIOD]
+usage: backtest.py [-h] [-c filepath] [--tf TF] [-p str] [--idx IDX] [-d DATE] [--period PERIOD] (--plot PLOT | -f FILE | --sym SYM [SYM ...])
 
 Run backdated pattern scan
 
 options:
   -h, --help            show this help message and exit
-  -f FILE, --file FILE  Filepath with symbol list. One on each line
+  -c filepath, --config filepath
+                        Custom config file
   --tf TF               Timeframe string.
   -p str, --pattern str
-                        Pattern to test. One of vcpu, vcpd, dbot, dtop, hnsu, hnsd, trng
-  --plot PLOT           Plot results from json file
+                        Pattern to test. One of vcpu, vcpd, dbot, dtop, hnsu, hnsd, trng, uptl, dntl, abcdu, abcdd, batu, batd
   --idx IDX             Index to plot
-  -d DATE, --date DATE  Ending date of scan. ISO FORMAT date YYYY-MM-DDTHH:MM
+  -d DATE, --date DATE  Last available date on file. The scan end date is 120 periods prior to this date. Scan start date is 30 days from the scan
+                        end date. Use ISO FORMAT date YYYY-MM-DD.
   --period PERIOD       Scan Period, prior to ending date. Default 30
+  --plot PLOT           Plot results from json file
+  -f FILE, --file FILE  Filepath with symbol list. One on each line
+  --sym SYM [SYM ...]   Space separated list of stock symbols.
 ```
