@@ -9,7 +9,7 @@
 py init.py -f nifty_500.csv
 ```
 
-See [Chart controls](#chart-keyboard-navigation) how to navigate charts.
+See [Chart controls](#chart-keyboard-navigation) on how to navigate charts.
 
 **Scan stocks from a list of symbols.** Pass a list of symbols space separated.
 
@@ -23,33 +23,33 @@ py init.py --sym tcs astral datapattns
 
 ```bash
 # iso date format YYYY-MM-DD
-py init.py -f nifty_500.csv -d 2023-01-01
+py init.py -d 2023-01-01
 ```
 
 **Save results as images to folder**
 
 ```bash
 # default folder is src/images
-py init.py -f nifty_500.csv --save
+py init.py --save
 ```
 
 ```bash
-# add a custom folder
-py init.py -f nifty_500.csv --save ~/Desktop/pattern/
+# add a custom folder to save images
+py init.py --save ~/Desktop/pattern/
 ```
 **To skip the interactive prompt, specify a pattern string:**
 
 ```bash
 # Bullish VCP
-py init.py -f nifty_500.csv -p vcpu
+py init.py -p vcpu
 ```
 
 Pattern string can be one of:
 | Pattern String | Description                    |
 | -------------- | ------------------------------ |
-| all            | All patterns                   |
-| bull           | All Bullish patterns           |
-| bear           | All Bearish patterns           |
+| all            | All patterns **                |
+| bull           | All Bullish patterns **        |
+| bear           | All Bearish patterns **        |
 | vcpu           | VCP **U**p (Bullish)           |
 | vcpd           | VCP **D**own (Bearish)         |
 | dbot           | Double Bottom                  |
@@ -57,6 +57,14 @@ Pattern string can be one of:
 | hnsu           | Head & Shoulder **U**p (Bullish) |
 | hnsd           | Head & Shoulder **D**own (Bearish) |
 | trng           | Triangles (Symmetric, Ascending, Descending) |
+| uptl           | **UPT**rend **L**ines |
+| dntl           | **D**ow**NT**rend **L**ines |
+| abcdu          | Harmonic **AB**=**CD** **U**p (Bullish) |
+| abcdd          | Harmonic **AB**=**CD** **D**own (Bearish) |
+| batu           | Harmonic **BAT U**p (Bullish) |
+| batd           | Harmonic **BAT D**own (Bearish) |
+
+** Does not include harmonic patterns, Trendlines and Triangle patterns.
 
 There are other CLI options available for those wanting to tinker.
 
@@ -77,16 +85,14 @@ Results of last scan, are saved as json files. Filename is same as pattern strin
 py init.py --plot vcpu.json
 ```
 
-**To jump to a particular count in the result, use `--idx`**
+**To jump to a particular count in the result, use `--idx` with a count you wish to jump to.**
 ```bash
 py init.py --plot vcpu.json --idx 15
 ```
 
 ## SAVE_STATE config option
 
-SAVE_STATE config option can be set in user.json. (See Configuration section below). It default to False. 
-
-Below behavior only applies, when set to `True`.
+`SAVE_STATE` config option can be set in user.json. (See Configuration section below). **Default is False.** 
 
 When scanning using a watchlist file, all patterns are tracked in json files stored in `src/state` folder. 
 
@@ -102,13 +108,15 @@ py init.py --plot state/nifty_500_vcpu.json
 
 ## Scanning other Timeframes
 
-By default, only the daily timeframe is scanned. You can specify the timeframe to scan with `--tf` option.
+By default, only the daily timeframe is scanned. You can specify the timeframe to scan using `--tf` option.
 
 Assume you have daily stock data.
 
 `py init.py --tf weekly`
 
 `py init.py --tf monthly`
+
+`py init.py --tf quarterly`
 
 If intraday data is configured, you can also scan intraday timeframes.
 
@@ -135,7 +143,7 @@ Both absolute and relative file path are supported. Tilde or `~` for home direct
 | DATA_PATH         | Required. Folder path for OHLC csv data.                                                           |
 | SYM_LIST          | Optional. File path containing list of symbols, one per line. Override with `-f` or `--file`       |
 | SAVE_FOLDER       | Optional. Folder path to save charts as images. Override with `--save`                             |
-| POST_SCAN_PLOT    | Default False. If True, plots the results on the chart after a scan.                               |
+| POST_SCAN_PLOT    | Default True. If True, plots the results on the chart after a scan.                               |
 | SAVE_STATE        | Default False. If True, previously detected patterns will not be displayed in subsequent scans.    |
 | LOADER            | Optional. EODFileLoader (for daily) or IEODFileLoader for intraday data or any user-defined class  |
 | DEFAULT_TF        | Optional. Timeframe of OHLC file data stored in DATA_PATH. See below for details                   |
