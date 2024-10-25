@@ -5,3 +5,4 @@ Welcome to the Stock-Pattern wiki!
 - **[Backtest.py Usage](backtest-usage)**
 - **[Pattern Algorithms](Pattern-Algorithms)**
 - **[Loading OHLC data from a custom source](Loading-OHLC-data-from-a-custom-source)**
+- **[Writing JSON configuration manually](Writing-JSON-configuration-manually)**
