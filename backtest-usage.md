@@ -1,19 +1,28 @@
-This tool allows you to scan historical patterns and display them on chart with their historical context and forward performance after being detected.
+This is a visual backtesting tool which allows you to scan historical patterns.
+
+It provides a wider view of the historical conditions prior to the pattern setup and how the pattern played out in the future.
+
+![m&m backtest result](https://res.cloudinary.com/doyu4uovr/image/upload/s--l0UpdNQa--/c_scale,f_auto,w_800/v1716039331/stock-pattern/m_m_vcpu_backtest_wpk8i4.png)
 
 At minimum, you must specify 
-- A date to calculate all other periods.
-- A pattern name to scan.
+- A date to calculate all other periods. (Using `-d` or `--date` option)
+- A pattern name to scan. (Using `-p` or `--pattern` option)
 
 ## Basic algorithm
 
-**Look back (160 candles)** <---> **Scan period (30 candles)** <---> **Look ahead (120 candles)** <-- **User provided date**
+The total data required is approximately 310 candles. 
+ 
+- 30 candles for the `scan period`,
+- 160 candles before the scan period - `Look back period`,
+- 120 candles after the scan period - `look ahead period`.
 
-- Scan period of 30 candles
-- Scan end date is 120 candles from the user provided date.
-- Scan starts 30 candles from the scan end date.
+These periods are backwards calculated starting from the date provided by the user. 
+
+- Scan end date starts 120 candles from the user provided date.
+- Scan start date is 30 candles from the scan end date.
 
 **For each candle in the scan period,**
-- We take the last 160 candles (including the current candle).
+- We take the slice of last 160 candles (including the current candle).
 - Scan for any patterns ending on the current candle.
 - Patterns are tracked, so if the same pattern is detected in subsequent candles it is discarded (to avoid duplication).
 
@@ -26,8 +35,6 @@ At minimum, you must specify
 
 It allows you to compare, evaluate and study patterns more effectively.
 
-![m&m backtest result](https://res.cloudinary.com/doyu4uovr/image/upload/s--l0UpdNQa--/c_scale,f_auto,w_800/v1716039331/stock-pattern/m_m_vcpu_backtest_wpk8i4.png)
-
 ## Basic Usage:
 Ensure you have user.json setup. 
 
@@ -36,7 +43,7 @@ Use `-p` or `--pattern` to specify the pattern name.
 Use `-d` or `--date` to specify the date. Date must be in ISO format `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`.
 
 - If you provide date as `2024-10-23` it is interpreted as `2024-10-23T00:00`. 
-- To include the data for `23rd Oct` specify the time `2024-10-23T11:59` or provide a day forward date like `2024-10-24`
+- To include the data for `23rd Oct` provide a day forward date like `2024-10-24` or specify the time `2024-10-23T11:59` for more granular precision. 
 
 **Both options are required to run the scan.**
 
@@ -64,7 +71,7 @@ By default, scan period is 30 candles. You can override it with `--period`
 
 `py backtest.py -p trng -d 2023-12-01 --period 60`
 
----
+## Set timeframe
 You can also specify the timeframe using `--tf` option.
 
 `py backtest.py -p trng --d 2023-12-01 --tf weekly`
