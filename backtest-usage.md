@@ -1,6 +1,8 @@
-This is a visual backtesting tool which allows you to scan historical patterns.
+This is a visual backtesting tool for scanning historical patterns.
 
-It provides a wider view of the historical conditions prior to the pattern setup and how the pattern played out in the future.
+It offers a broader perspective on the historical conditions leading up to the pattern's formation and how that pattern subsequently unfolded.
+
+It can be used to compare, evaluate and study patterns more effectively.
 
 ![m&m backtest result](https://res.cloudinary.com/doyu4uovr/image/upload/s--l0UpdNQa--/c_scale,f_auto,w_800/v1716039331/stock-pattern/m_m_vcpu_backtest_wpk8i4.png)
 
@@ -31,9 +33,6 @@ These periods are backwards calculated starting from the date provided by the us
 > `py init.py -p vcpu -d 2024-08-15`
 
 - If a pattern is detected, it plots the chart, starting 160 candles prior to the pattern and ending 120 days after the pattern.
-- This gives you the historical context of the pattern and also shows how the pattern performed. 
-
-It allows you to compare, evaluate and study patterns more effectively.
 
 ## Basic Usage:
 Ensure you have user.json setup. 
