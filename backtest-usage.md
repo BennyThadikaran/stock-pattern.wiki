@@ -1,4 +1,4 @@
-This is a visual backtesting tool for scanning historical patterns.
+`backtest.py` is a visual backtesting tool for scanning historical patterns.
 
 It offers a broader perspective on the historical conditions leading up to the pattern's formation and how that pattern subsequently unfolded.
 
@@ -35,7 +35,8 @@ These periods are backwards calculated starting from the date provided by the us
 - If a pattern is detected, it plots the chart, starting 160 candles prior to the pattern and ending 120 days after the pattern.
 
 ## Basic Usage:
-Ensure you have user.json setup. 
+
+**Ensure you have user.json setup.**
 
 Use `-p` or `--pattern` to specify the pattern name. 
 
