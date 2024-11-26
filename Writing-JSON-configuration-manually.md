@@ -25,6 +25,7 @@ Below is a sample configuration file structure:
 - **SYM_LIST**: (OPTIONAL) The path to the watchlist file (text or CSV file) with symbol names listed one per line.
 - **24_7**: (Optional - Default false) Boolean indicating if the market operates 24/7. Set to `true` for markets like Crypto or Forex. If set to `false`, specify the `EXCHANGE_START_TIME`.
 - **EXCHANGE_START_TIME**: (Optional) The start time of the exchange in `HH:MM` format, if the market does not operate 24/7.
+- **DATE_FORMAT**: (Optional) The Date format of OHLC Data. Only required, if Pandas is unable to parse the Date column.
 
 **`24_7` and `EXCHANGE_START_TIME` are necessary only if using `IEODFileLoader`, else the values are ignored.**
 
