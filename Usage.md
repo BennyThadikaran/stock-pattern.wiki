@@ -47,7 +47,7 @@ py init.py -p vcpu
 Pattern string can be one of:
 | Pattern String | Description                    |
 | -------------- | ------------------------------ |
-| all            | All patterns **                |
+| all            | All patterns                   |
 | bull           | All Bullish patterns **        |
 | bear           | All Bearish patterns **        |
 | vcpu           | VCP **U**p (Bullish)           |
@@ -63,8 +63,13 @@ Pattern string can be one of:
 | abcdd          | Harmonic **AB**=**CD** **D**own (Bearish) |
 | batu           | Harmonic **BAT U**p (Bullish) |
 | batd           | Harmonic **BAT D**own (Bearish) |
+| gartu          | Harmonic **GART**LEY **U**p (Bullish) |
+| gartd          | Harmonic **GART**LEY **D**own (Bearish) |
+| crabu          | Harmonic **CRAB** **U**p (Bullish) |
+| crabd          | Harmonic **CRAB** **D**own (Bearish) |
 
-** Does not include harmonic patterns, Trendlines and Triangle patterns.
+
+** Does not include Trendlines and Triangle patterns.
 
 There are other CLI options available for those wanting to tinker.
 
