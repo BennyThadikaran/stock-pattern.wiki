@@ -44,32 +44,56 @@ py init.py --save ~/Desktop/pattern/
 py init.py -p vcpu
 ```
 
-Pattern string can be one of:
+**Pattern string can be one of:**
 | Pattern String | Description                    |
 | -------------- | ------------------------------ |
-| all            | All patterns                   |
+| all            | All patterns **                |
 | bull           | All Bullish patterns **        |
 | bear           | All Bearish patterns **        |
-| vcpu           | VCP **U**p (Bullish)           |
-| vcpd           | VCP **D**own (Bearish)         |
-| dbot           | Double Bottom                  |
+| bull_harm      | All Bullish Harmonic patterns  |
+| bear_harm      | All Bearish Harmonic patterns  |
+
+**\*\* Does not include Trendlines, Triangle and Harmonic patterns.**
+
+**Bullish Patterns**
+| Pattern String | Description                      |
+| -------------- | -------------------------------- |
+| vcpu           | VCP **U**p                       |
+| dbot           | Double Bottom                    |
+| hnsu           | Head & Shoulder **U**p           |
+| flagu          | High Pole and Flag               |
+
+**Bearish Patterns**
+| Pattern String | Description                    |
+| -------------- | ------------------------------ |
+| vcpd           | VCP **D**own                   |
 | dtop           | Double Top                     |
-| hnsu           | Head & Shoulder **U**p (Bullish) |
-| hnsd           | Head & Shoulder **D**own (Bearish) |
+| hnsd           | Head & Shoulder **D**own       |
+| flagd          | High Pole and Flag             |
+
+**Other Patterns**
+| Pattern String | Description                    |
+| -------------- | ------------------------------ |
 | trng           | Triangles (Symmetric, Ascending, Descending) |
 | uptl           | **UPT**rend **L**ines |
 | dntl           | **D**ow**NT**rend **L**ines |
-| abcdu          | Harmonic **AB**=**CD** **U**p (Bullish) |
-| abcdd          | Harmonic **AB**=**CD** **D**own (Bearish) |
-| batu           | Harmonic **BAT U**p (Bullish) |
-| batd           | Harmonic **BAT D**own (Bearish) |
-| gartu          | Harmonic **GART**LEY **U**p (Bullish) |
-| gartd          | Harmonic **GART**LEY **D**own (Bearish) |
-| crabu          | Harmonic **CRAB** **U**p (Bullish) |
-| crabd          | Harmonic **CRAB** **D**own (Bearish) |
 
+**Harmonic Bullish Patterns**
+| Pattern String | Description                    |
+| -------------- | ------------------------------ |
+| abcdu          | Harmonic **AB**=**CD** **U**p  |
+| batu           | Harmonic **BAT U**p            |
+| gartu          | Harmonic **GART**LEY **U**p    |
+| crabu          | Harmonic **CRAB** **U**p       |
 
-** Does not include Trendlines and Triangle patterns.
+**Harmonic Bearish Patterns**
+| Pattern String | Description                     |
+| -------------- | ------------------------------- |
+| abcdd          | Harmonic **AB**=**CD** **D**own |
+| batd           | Harmonic **BAT D**own           |
+| gartd          | Harmonic **GART**LEY **D**own   |
+| crabd          | Harmonic **CRAB** **D**own      |
+
 
 There are other CLI options available for those wanting to tinker.
 
