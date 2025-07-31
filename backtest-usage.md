@@ -53,7 +53,7 @@ py backtest.py -p vcpu -d 2024-05-07
 
 ## Custom Watchlist
 
-By default, it reads the `SYM_LIST` from `user.json` to get the watchlist. 
+By default, it reads the `SYM_LIST` from `user.json` to get the watchlist. (**v4.0.10 and above** - If `SYM_LIST` is missing, all files in `DATA_PATH` folder will be scanned)
 
 To provide a custom watchlist of symbols as a CSV or TXT file. use the `--file` or `-f` with a filepath.
 
