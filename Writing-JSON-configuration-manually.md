@@ -21,7 +21,7 @@ Below is a sample configuration file structure:
 - **DEFAULT_TF**: The default timeframe for the OHLC data in your CSV files. Options depend on the loader:
   - `"EODFileLoader"`: `"daily"`, `"weekly"`, `"monthly"`
   - `"IEODFileLoader"`: `"1"`, `"5"`, `"10"`, `"15"`, `"25"`, `"30"`, `"60"`, `"75"`, `"125"`, `"2h"`, `"4h"`
-- **DATE_COLUMN**: (OPTIONAL - Default 'Date') The name of the date column in your OHLC files. If the column is not named `"Date"`, specify the name here.
+- **DATE_COLUMN**: (OPTIONAL - Default 'Date') The name of the date column in your OHLC files. If the column is not named `"Date"`, specify the name here. **(Deprecated since v4.0.10. No longer required)**
 - **SYM_LIST**: (OPTIONAL) The path to the watchlist file (text or CSV file) with symbol names listed one per line.
 - **24_7**: (Optional - Default false) Boolean indicating if the market operates 24/7. Set to `true` for markets like Crypto or Forex. If set to `false`, specify the `EXCHANGE_START_TIME`.
 - **EXCHANGE_START_TIME**: (Optional) The start time of the exchange in `HH:MM` format, if the market does not operate 24/7.
@@ -57,9 +57,10 @@ Below is a sample configuration file structure:
    "DEFAULT_TF": "daily"
    ```
 
-5. **Set `DATE_COLUMN`** (If Needed):
-   If your OHLC files use a different date column name, specify it here. Otherwise, it defaults to `"Date"`.
+5. **Set `DATE_COLUMN`** (If Needed - **Deprecated since v4.0.10**):
 
+   If your OHLC files use a different date column name, specify it here. Otherwise, it defaults to `"Date"`.
+   
    ```json
    "DATE_COLUMN": "Date"
    ```
