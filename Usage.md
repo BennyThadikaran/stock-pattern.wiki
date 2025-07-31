@@ -17,7 +17,10 @@ See [Chart controls](#chart-keyboard-navigation) on how to navigate charts.
 py init.py --sym tcs astral datapattns
 ```
 
-**NOTE**: If `SYM_LIST` is specified in `user.json`, `-f` or `--sym` is not required unless you wish to override the default watchlist.
+**NOTES**:
+
+- If `SYM_LIST` is specified in config, `-f` or `--sym` is not required unless you wish to override the default watchlist.
+- Starting with v4.0.10, if watchlist is missing and no symbols have been provided, all files in `DATA_PATH` folder will be scanned.
 
 **Identify chart patterns on a specific date.**:
 
