@@ -10,7 +10,10 @@ Below is a sample configuration file structure:
   "DATE_COLUMN": "Date",
   "SYM_LIST": "path/to/watchlist/file",
   "24_7": false,
-  "EXCHANGE_START_TIME": "09:30"
+  "EXCHANGE_START_TIME": "09:30",
+  "PATTERNS": {
+    "my_scan": ["vcpu", "dbot", "flagu"]
+  }
 }
 ```
 
@@ -26,6 +29,7 @@ Below is a sample configuration file structure:
 - **24_7**: (Optional - Default false) Boolean indicating if the market operates 24/7. Set to `true` for markets like Crypto or Forex. If set to `false`, specify the `EXCHANGE_START_TIME`.
 - **EXCHANGE_START_TIME**: (Optional) The start time of the exchange in `HH:MM` format, if the market does not operate 24/7.
 - **DATE_FORMAT**: (Optional) The Date format of OHLC Data. Only required, if Pandas is unable to parse the Date column.
+- **PATTERNS**: (Optional - v4.0.13 and higher) A dictionary containing a custom list of patterns to scan. Once defined, you can pass the key name to `-p`
 
 **`24_7` and `EXCHANGE_START_TIME` are necessary only if using `IEODFileLoader`, else the values are ignored.**
 
@@ -85,6 +89,20 @@ Below is a sample configuration file structure:
    ```json
    "EXCHANGE_START_TIME": "09:30"
    ```
+
+9. **Define your own custom scans** (Optional - v4.0.13 and higher): Use this to define a custom list of scans. In the below example, `my_scan` can be any name of your choice. The values must be a list of valid pattern names.
+
+   ```json
+   "PATTERNS": {
+     "my_scan": ["vcpu", "dbot", "flagu"]
+   }
+   ```
+
+   ```
+   py init.py -p my_scan
+   ```
+
+
 
 9. **Save the Configuration File**:
    Save the `user.json` file with the specified settings.
