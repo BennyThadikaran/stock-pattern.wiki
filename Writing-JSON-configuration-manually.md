@@ -29,6 +29,8 @@ Below is a sample configuration file structure:
 
 **`24_7` and `EXCHANGE_START_TIME` are necessary only if using `IEODFileLoader`, else the values are ignored.**
 
+**Starting v4.0.10** - If `SYM_LIST` is missing from config, it defaults to scanning all files in `DATA_PATH` folder. This behaviour can be overriden by providing a list of symbols using the `--sym` or a watchlist file using the `-f` option.
+
 ## Steps to Create the Configuration File
 
 1. **Create a New JSON File**:
