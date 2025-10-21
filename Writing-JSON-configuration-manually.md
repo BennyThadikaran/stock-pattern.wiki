@@ -11,6 +11,7 @@ Below is a sample configuration file structure:
   "SYM_LIST": "path/to/watchlist/file",
   "24_7": false,
   "EXCHANGE_START_TIME": "09:30",
+  "FLAG_MAX_BARS": 5,
   "PATTERNS": {
     "my_scan": ["vcpu", "dbot", "flagu"]
   }
@@ -29,7 +30,8 @@ Below is a sample configuration file structure:
 - **24_7**: (Optional - Default false) Boolean indicating if the market operates 24/7. Set to `true` for markets like Crypto or Forex. If set to `false`, specify the `EXCHANGE_START_TIME`.
 - **EXCHANGE_START_TIME**: (Optional) The start time of the exchange in `HH:MM` format, if the market does not operate 24/7.
 - **DATE_FORMAT**: (Optional) The Date format of OHLC Data. Only required, if Pandas is unable to parse the Date column.
-- **PATTERNS**: (Optional - v4.0.13 and higher) A dictionary containing a custom list of patterns to scan. Once defined, you can pass the key name to `-p`
+- **FLAG_MAX_BARS**: (Optional - v4.1.0 and above) Minimum number of bars required for a flag pattern to qualify. Default is 5.
+- **PATTERNS**: (Optional - v4.0.13 and above) A dictionary containing a custom list of patterns to scan. Once defined, you can pass the key name to `-p`
 
 **`24_7` and `EXCHANGE_START_TIME` are necessary only if using `IEODFileLoader`, else the values are ignored.**
 
